@@ -12,7 +12,15 @@ document.addEventListener('DOMContentLoaded', () => {
   if (openBtn && mobileNav) openBtn.addEventListener('click', () => mobileNav.classList.add('open'));
   if (closeBtn) closeBtn.addEventListener('click', closeMobile);
   if (backdrop) backdrop.addEventListener('click', closeMobile);
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMobile(); });
+  const closeMegaMenu = () => {
+    const mega = document.getElementById('mega-menu-full');
+    if (mega) mega.classList.remove('open', 'is-passing');
+  };
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    closeMobile();
+    closeMegaMenu();
+  });
 
   document.querySelectorAll('.mobile-group-title').forEach((title) => {
     title.addEventListener('click', () => {
@@ -24,13 +32,64 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainNav = document.getElementById('main-nav');
   const megaMenuFull = document.getElementById('mega-menu-full');
   if (mainNav && megaMenuFull) {
-    let megaCloseTimer;
-    const openMega = () => { clearTimeout(megaCloseTimer); megaMenuFull.classList.add('open'); };
-    const scheduleMegaClose = () => { megaCloseTimer = setTimeout(() => megaMenuFull.classList.remove('open'), 150); };
-    mainNav.addEventListener('mouseenter', openMega);
-    mainNav.addEventListener('mouseleave', scheduleMegaClose);
-    megaMenuFull.addEventListener('mouseenter', openMega);
-    megaMenuFull.addEventListener('mouseleave', scheduleMegaClose);
+    let megaCloseTimer = 0;
+    let megaLocked = false;
+    let lastX = 0;
+    let lastY = 0;
+    let lastT = 0;
+    let vx = 0;
+    let vy = 0;
+    const FAST_DOWN = 0.32;
+
+    const openMega = () => {
+      clearTimeout(megaCloseTimer);
+      megaMenuFull.classList.remove('is-passing');
+      megaMenuFull.classList.add('open');
+    };
+    const closeMega = () => {
+      clearTimeout(megaCloseTimer);
+      megaLocked = false;
+      megaMenuFull.classList.remove('open', 'is-passing');
+    };
+    const scheduleMegaClose = (delay = 140) => {
+      clearTimeout(megaCloseTimer);
+      megaCloseTimer = window.setTimeout(closeMega, delay);
+    };
+    const isFastDown = () => vy > FAST_DOWN && vy > Math.abs(vx) * 1.15;
+
+    document.addEventListener('mousemove', (event) => {
+      const dt = Math.max(8, event.timeStamp - lastT);
+      vx = (event.clientX - lastX) / dt;
+      vy = (event.clientY - lastY) / dt;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      lastT = event.timeStamp;
+      if (!megaMenuFull.classList.contains('open') || megaLocked) return;
+      if (mainNav.contains(event.target)) return;
+      if (!isFastDown()) return;
+      megaMenuFull.classList.add('is-passing');
+      scheduleMegaClose(40);
+    }, { passive: true });
+
+    mainNav.addEventListener('mouseenter', () => {
+      megaLocked = false;
+      openMega();
+    });
+    mainNav.addEventListener('mouseleave', () => scheduleMegaClose(160));
+    megaMenuFull.addEventListener('mouseenter', () => {
+      if (!megaLocked && isFastDown()) {
+        megaMenuFull.classList.add('is-passing');
+        scheduleMegaClose(40);
+        return;
+      }
+      megaLocked = true;
+      openMega();
+    });
+    megaMenuFull.addEventListener('mouseleave', () => {
+      megaLocked = false;
+      scheduleMegaClose(80);
+    });
+    window.addEventListener('scroll', closeMega, { passive: true });
   }
 
   document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
