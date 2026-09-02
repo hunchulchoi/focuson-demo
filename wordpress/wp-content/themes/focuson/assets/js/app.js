@@ -12,15 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (openBtn && mobileNav) openBtn.addEventListener('click', () => mobileNav.classList.add('open'));
   if (closeBtn) closeBtn.addEventListener('click', closeMobile);
   if (backdrop) backdrop.addEventListener('click', closeMobile);
-  const closeMegaMenu = () => {
-    const mega = document.getElementById('mega-menu-full');
-    if (mega) mega.classList.remove('open', 'is-passing');
-  };
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    closeMobile();
-    closeMegaMenu();
-  });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMobile(); });
 
   document.querySelectorAll('.mobile-group-title').forEach((title) => {
     title.addEventListener('click', () => {
@@ -32,86 +24,46 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainNav = document.getElementById('main-nav');
   const megaMenuFull = document.getElementById('mega-menu-full');
   if (mainNav && megaMenuFull) {
-    let megaCloseTimer = 0;
-    let megaLocked = false;
-    let lastX = 0;
-    let lastY = 0;
-    let lastT = 0;
-    let vx = 0;
-    let vy = 0;
-    const FAST_DOWN = 0.32;
-    const TOP_MENU_PAD = 12;
+    let megaCloseTimer;
+    const HOVER_COOLDOWN = 1000;
+    const HOVER_UNTIL_KEY = 'focuson-mega-hover-until';
+    let hoverUntil = 0;
+    try { hoverUntil = Number(sessionStorage.getItem(HOVER_UNTIL_KEY) || 0); } catch (e) { /* ignore */ }
 
+    const hoverAllowed = () => Date.now() >= hoverUntil;
     const openMega = () => {
+      if (!hoverAllowed()) return;
       clearTimeout(megaCloseTimer);
-      megaMenuFull.classList.remove('is-passing');
       megaMenuFull.classList.add('open');
     };
     const closeMega = () => {
       clearTimeout(megaCloseTimer);
-      megaLocked = false;
-      megaMenuFull.classList.remove('open', 'is-passing');
+      megaMenuFull.classList.remove('open');
     };
-    const scheduleMegaClose = (delay = 140) => {
+    const scheduleMegaClose = () => {
       clearTimeout(megaCloseTimer);
-      megaCloseTimer = window.setTimeout(closeMega, delay);
+      megaCloseTimer = setTimeout(closeMega, 150);
     };
-    const isFastDown = () => vy > FAST_DOWN && vy > Math.abs(vx) * 1.15;
-    const topMenuBottom = () => {
-      let bottom = megaMenuFull.getBoundingClientRect().top;
-      megaMenuFull.querySelectorAll('.mega-col-title').forEach((title) => {
-        bottom = Math.max(bottom, title.getBoundingClientRect().bottom);
-      });
-      return bottom + TOP_MENU_PAD;
+    const suppressHover = () => {
+      closeMega();
+      hoverUntil = Date.now() + HOVER_COOLDOWN;
+      try { sessionStorage.setItem(HOVER_UNTIL_KEY, String(hoverUntil)); } catch (e) { /* ignore */ }
     };
-    const inTopMenuZone = (y) => megaMenuFull.classList.contains('open') && y <= topMenuBottom();
 
+    mainNav.addEventListener('mouseenter', openMega);
+    mainNav.addEventListener('mouseleave', scheduleMegaClose);
+    megaMenuFull.addEventListener('mouseenter', openMega);
+    megaMenuFull.addEventListener('mouseleave', scheduleMegaClose);
     document.addEventListener('mousemove', (event) => {
-      const dt = Math.max(8, event.timeStamp - lastT);
-      vx = (event.clientX - lastX) / dt;
-      vy = (event.clientY - lastY) / dt;
-      lastX = event.clientX;
-      lastY = event.clientY;
-      lastT = event.timeStamp;
-      if (!megaMenuFull.classList.contains('open')) return;
-      if (mainNav.contains(event.target) || inTopMenuZone(event.clientY)) {
-        if (inTopMenuZone(event.clientY) && !isFastDown()) megaLocked = true;
-        openMega();
-        return;
-      }
-      if (megaLocked) return;
-      if (!isFastDown()) return;
-      megaMenuFull.classList.add('is-passing');
-      scheduleMegaClose(40);
+      if (!hoverAllowed()) return;
+      if (mainNav.contains(event.target) || megaMenuFull.contains(event.target)) openMega();
     }, { passive: true });
-
-    mainNav.addEventListener('mouseenter', () => {
-      megaLocked = false;
-      openMega();
-    });
-    mainNav.addEventListener('mouseleave', (event) => {
-      if (event.relatedTarget && megaMenuFull.contains(event.relatedTarget)) return;
-      scheduleMegaClose(160);
-    });
-    megaMenuFull.addEventListener('mouseenter', () => {
-      if (inTopMenuZone(lastY)) {
-        if (!isFastDown()) megaLocked = true;
-        openMega();
-        return;
-      }
-      if (!megaLocked && isFastDown()) {
-        megaMenuFull.classList.add('is-passing');
-        scheduleMegaClose(40);
-        return;
-      }
-      megaLocked = true;
-      openMega();
-    });
-    megaMenuFull.addEventListener('mouseleave', () => {
-      megaLocked = false;
-      scheduleMegaClose(80);
-    });
-    window.addEventListener('scroll', closeMega, { passive: true });
+    const onHeaderMenuClick = (event) => {
+      if (!event.target.closest('a')) return;
+      suppressHover();
+    };
+    mainNav.addEventListener('click', onHeaderMenuClick);
+    megaMenuFull.addEventListener('click', onHeaderMenuClick);
   }
 
   document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
