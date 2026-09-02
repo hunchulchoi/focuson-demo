@@ -26,6 +26,61 @@ function focuson_prototype_asset( string $path ): string {
     return 'https://focuson-toss-concept.vercel.app/' . ltrim( $path, '/' );
 }
 
+function focuson_prototype_slugs(): array {
+    return array(
+        'pass-ib'       => 'IB 인강, IB DP',
+        'pass-myp'      => 'MYP/IGCSE',
+        'pass-ap'       => 'AP 특강',
+        'focus-pass'    => 'FOCUS PASS',
+        'one-point'     => 'IB 특강',
+        'signature'     => 'IB Signature 특강',
+        'grand-final'   => 'FINAL 특강',
+        'paper1b'       => '과학 PAPER 1B',
+        'paper3'        => '수학 PAPER 3',
+        'tutoring'      => '1:1 수업',
+        'ib-wiki'       => 'IB Wiki',
+        'our-story'     => 'Our Story',
+        'reviews'       => '수강생 후기',
+        'teachers'      => 'Teachers',
+        'pricing'       => '수업료',
+        'cart'          => '장바구니',
+        'signup'        => '회원가입',
+        'my-page'       => 'My Page',
+        'terms'         => '이용약관',
+        'privacy'       => '개인정보처리방침',
+        'course-detail' => '강의 상세',
+    );
+}
+
+function focuson_seed_prototype_pages(): void {
+    if ( get_option( 'focuson_prototype_pages_v1' ) ) {
+        return;
+    }
+    foreach ( focuson_prototype_slugs() as $slug => $title ) {
+        $existing = get_page_by_path( $slug );
+        if ( $existing instanceof WP_Post ) {
+            update_post_meta( $existing->ID, '_wp_page_template', 'templates/prototype.php' );
+            continue;
+        }
+        $id = wp_insert_post(
+            array(
+                'post_title'  => $title,
+                'post_name'   => $slug,
+                'post_status' => 'publish',
+                'post_type'   => 'page',
+                'post_content'=> '',
+            ),
+            true
+        );
+        if ( ! is_wp_error( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'templates/prototype.php' );
+        }
+    }
+    flush_rewrite_rules( false );
+    update_option( 'focuson_prototype_pages_v1', '1' );
+}
+add_action( 'init', 'focuson_seed_prototype_pages', 20 );
+
 function focuson_assets(): void {
     $version = wp_get_theme()->get( 'Version' );
     wp_enqueue_style( 'focuson-font', 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css', array(), '1.3.9' );
@@ -36,6 +91,21 @@ function focuson_assets(): void {
     wp_enqueue_style( 'focuson-pages', get_theme_file_uri( 'assets/css/wp-pages.css' ), array( 'focuson-components' ), $version );
     wp_enqueue_script( 'focuson-app', get_theme_file_uri( 'assets/js/app.js' ), array(), $version, true );
     wp_localize_script( 'focuson-app', 'focusOn', array( 'restUrl' => esc_url_raw( rest_url( 'focuson/v1/' ) ), 'nonce' => wp_create_nonce( 'wp_rest' ) ) );
+
+    if ( ! is_page_template( 'templates/prototype.php' ) ) {
+        return;
+    }
+    $slug = get_post_field( 'post_name', get_queried_object_id() );
+    if ( 'our-story' === $slug ) {
+        wp_enqueue_style( 'focuson-caveat', 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap', array(), null );
+    }
+    wp_enqueue_style( 'focuson-proto-extra', get_theme_file_uri( 'assets/css/prototype-extra.css' ), array( 'focuson-pages' ), $version );
+    wp_enqueue_script( 'focuson-proto-data', get_theme_file_uri( 'assets/js/prototype-data.js' ), array(), $version, true );
+    wp_enqueue_script( 'focuson-proto-core', get_theme_file_uri( 'assets/js/prototype-core.js' ), array( 'focuson-proto-data' ), $version, true );
+    $page_js = get_theme_file_path( 'assets/js/pages/' . $slug . '.js' );
+    if ( $slug && preg_match( '/^[a-z0-9-]+$/', $slug ) && is_readable( $page_js ) ) {
+        wp_enqueue_script( 'focuson-proto-page', get_theme_file_uri( 'assets/js/pages/' . $slug . '.js' ), array( 'focuson-proto-core' ), $version, true );
+    }
 }
 add_action( 'wp_enqueue_scripts', 'focuson_assets' );
 

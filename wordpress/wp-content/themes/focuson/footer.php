@@ -12,24 +12,24 @@
             <div class="footer-col">
                 <h5>IB 인강</h5>
                 <ul>
-                    <li><a href="<?php echo esc_url( home_url( '/#program' ) ); ?>">IB DP</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/#program' ) ); ?>">MYP/IGCSE</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/#program' ) ); ?>">AP Calculus</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/pass-ib/' ) ); ?>">IB DP</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/pass-myp/' ) ); ?>">MYP/IGCSE</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/pass-ap/' ) ); ?>">AP Calculus</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h5>서비스</h5>
                 <ul>
-                    <li><a href="<?php echo esc_url( home_url( '/#roadmap' ) ); ?>">One Point</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/#demo-contact' ) ); ?>">Tutoring</a></li>
-                    <li><a href="https://ibwiki.org" target="_blank" rel="noopener">IB Wiki</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/one-point/' ) ); ?>">One Point</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/tutoring/' ) ); ?>">Tutoring</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/ib-wiki/' ) ); ?>">IB Wiki</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h5>회사</h5>
                 <ul>
-                    <li><a href="<?php echo esc_url( home_url( '/#demo-contact' ) ); ?>">Our Story</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/#faculty' ) ); ?>">Teachers</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/our-story/' ) ); ?>">Our Story</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/teachers/' ) ); ?>">Teachers</a></li>
                     <li><a href="<?php echo esc_url( home_url( '/#faq' ) ); ?>">Contact</a></li>
                 </ul>
             </div>
@@ -49,7 +49,7 @@
         </div>
         <div class="footer-bottom">
             <span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> FOCUS ON. All rights reserved.</span>
-            <span>사업자 정보 및 이용약관, 개인정보처리방침</span>
+            <span>사업자 정보 및 <a href="<?php echo esc_url( home_url( '/terms/' ) ); ?>">이용약관</a>, <a href="<?php echo esc_url( home_url( '/privacy/' ) ); ?>">개인정보처리방침</a></span>
         </div>
     </div>
 </footer>

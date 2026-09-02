@@ -1,0 +1,220 @@
+<main id="main">
+
+  <section style="padding-bottom:24px;">
+    <div class="container text-center" style="max-width:640px;">
+      <span class="eyebrow">PRICING</span>
+      <h1 style="margin:10px 0;">수강 신청</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container" style="max-width:1080px;">
+
+      <div class="price-tabs" role="tablist" aria-label="과정 선택">
+        <button class="price-tab" role="tab" id="pt-ib" aria-controls="pp-ib" aria-selected="true">IB DP</button>
+        <button class="price-tab" role="tab" id="pt-myp" aria-controls="pp-myp" aria-selected="false">MYP/IGCSE</button>
+        <button class="price-tab" role="tab" id="pt-ap" aria-controls="pp-ap" aria-selected="false">AP</button>
+        <button class="price-tab" role="tab" id="pt-tutoring" aria-controls="pp-tutoring" aria-selected="false">1:1 수업</button>
+      </div>
+
+      <!-- IB DP -->
+      <div class="plan-panel" id="pp-ib" role="tabpanel" aria-labelledby="pt-ib">
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div class="plan-head"><span class="plan-icon"><i class="ti ti-books" aria-hidden="true"></i></span><span class="plan-name">SINGLE PASS</span></div>
+            <p class="plan-desc">IB 한 과목(선생님별) 무제한 수강<br>과목별 6개월 수강</p>
+            <div class="plan-rows">
+              <div class="plan-row plan-row-stat"><span>과목별</span><span class="plan-amt">90만~120만원<small>/6개월</small></span></div>
+            </div>
+            <div class="plan-bottom">
+              <p class="plan-foot">과목마다 가격이 다릅니다. 수강신청하기에서 과목별 가격 확인</p>
+              <button type="button" class="btn btn-secondary btn-block plan-cta" data-modal-open="single-ib">수강신청하기</button>
+            </div>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-head"><span class="plan-icon"><i class="ti ti-infinity" aria-hidden="true"></i></span><span class="plan-name">FOCUS PASS 구독</span></div>
+            <p class="plan-desc">전 과목 무제한 수강<br>월별 구독제 / 1:1 카카오톡 Q&amp;A</p>
+            <div class="plan-rows">
+              <div class="plan-row plan-row-stat"><span>전 과목</span><span class="plan-amt">399,000<small>원 / 월</small></span></div>
+            </div>
+            <div class="plan-bottom">
+              <span class="badge badge-sky plan-tag">전 과목 ALL PASS</span>
+              <a href="/pass-ib/?subject=focus-pass" class="btn btn-secondary btn-block plan-cta">수강신청하기</a>
+            </div>
+          </div>
+
+          <div class="plan-card plan-feat">
+            <div class="plan-head"><span class="plan-icon"><i class="ti ti-target-arrow" aria-hidden="true"></i></span><span class="plan-name">IB 특강</span></div>
+            <p class="plan-desc">시즌 집중 대비<br>Signature/Final/Paper 1B/Paper 3</p>
+            <div class="plan-rows">
+              <div class="plan-row"><span>Signature/Final (120일)</span><span class="plan-amt">120만원~</span></div>
+              <div class="plan-row"><span>One-point (60일)</span><span class="plan-amt">50만원~</span></div>
+            </div>
+            <div class="plan-bottom">
+              <span class="badge badge-sky plan-tag">재수강 40% 할인</span>
+              <button type="button" class="btn btn-primary btn-block plan-cta" data-modal-open="ib-lecture">수강신청하기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="single-ib">
+        <div class="modal-box modal-box-lg">
+          <div class="ps-head"><span class="plan-icon"><i class="ti ti-books" aria-hidden="true"></i></span><h3>SINGLE PASS: 과목 선택 (IB DP)</h3></div>
+          <p class="ps-note">과목 / 레벨 / 선생님을 고른 뒤 담기를 누르면 목록에 추가됩니다. 여러 과목을 한 번에 장바구니에 담을 수 있습니다.</p>
+          <div class="ps-grid ps-grid-3">
+            <div class="ps-controls">
+              <label for="ib-subject-select">과목</label>
+              <select id="ib-subject-select"></select>
+            </div>
+            <div class="ps-controls">
+              <label for="ib-level-select">레벨</label>
+              <select id="ib-level-select">
+                <option value="HL">HL</option>
+                <option value="SL">SL</option>
+              </select>
+            </div>
+            <div class="ps-controls">
+              <label for="ib-teacher-select">선생님</label>
+              <select id="ib-teacher-select"></select>
+            </div>
+          </div>
+          <div class="ps-out" style="margin-top:14px;">
+            <div class="ps-name" id="ib-sel-name"></div>
+            <div class="ps-price"><span id="ib-sel-price"></span><span class="per"> / 6개월</span></div>
+            <button type="button" class="btn btn-secondary btn-block" id="ib-add-btn"><i class="ti ti-plus" aria-hidden="true"></i> 담기 목록에 추가</button>
+          </div>
+          <div class="ps-selected-list" id="ib-selected-list"></div>
+          <button class="btn btn-primary btn-block" type="button" id="ib-cart-btn" style="margin-top:14px;">장바구니 담기 (<span id="ib-cart-count">0</span>)</button>
+          <button class="btn btn-secondary btn-block" type="button" data-modal-close style="margin-top:10px;">닫기</button>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="ib-lecture">
+        <div class="modal-box modal-box-lg">
+          <div class="ps-head"><span class="plan-icon"><i class="ti ti-target-arrow" aria-hidden="true"></i></span><h3>IB 특강: 과정 선택</h3></div>
+          <p class="ps-note">특강과 과목을 고른 뒤 담기를 누르면 목록에 추가됩니다. 여러 특강 / 과목을 한 번에 장바구니에 담을 수 있습니다.</p>
+          <div class="ps-grid">
+            <div class="ps-controls">
+              <label for="lecture-program-select">특강</label>
+              <select id="lecture-program-select"></select>
+            </div>
+            <div class="ps-controls">
+              <label for="lecture-subject-select">과목</label>
+              <select id="lecture-subject-select"></select>
+            </div>
+          </div>
+          <div class="ps-out" style="margin-top:14px;">
+            <div class="ps-name" id="lecture-sel-name"></div>
+            <div class="ps-teacher" id="lecture-sel-teacher"></div>
+            <div class="ps-hint" id="lecture-sel-desc"></div>
+            <button type="button" class="btn btn-secondary btn-block" id="lecture-add-btn"><i class="ti ti-plus" aria-hidden="true"></i> 담기 목록에 추가</button>
+          </div>
+          <div class="ps-selected-list" id="lecture-selected-list"></div>
+          <button class="btn btn-primary btn-block" type="button" id="lecture-cart-btn" style="margin-top:14px;">장바구니 담기 (<span id="lecture-cart-count">0</span>)</button>
+          <button class="btn btn-secondary btn-block" type="button" data-modal-close style="margin-top:10px;">닫기</button>
+        </div>
+      </div>
+
+      <!-- MYP / IGCSE -->
+      <div class="plan-panel" id="pp-myp" role="tabpanel" aria-labelledby="pt-myp" hidden>
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div class="plan-head"><span class="plan-icon"><i class="ti ti-books" aria-hidden="true"></i></span><span class="plan-name">SINGLE PASS</span></div>
+            <p class="plan-desc">MYP/IGCSE 한 과목(선생님별) 무제한 수강<br>과목별 6개월 수강</p>
+            <div class="plan-rows">
+              <div class="plan-row plan-row-stat"><span>과목별</span><span class="plan-amt">80만~90만원<small>/6개월</small></span></div>
+            </div>
+            <div class="plan-bottom">
+              <p class="plan-foot">과목마다 가격이 다릅니다. 수강신청하기에서 과목별 가격 확인</p>
+              <button type="button" class="btn btn-primary btn-block plan-cta" data-modal-open="single-myp">수강신청하기</button>
+            </div>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-head"><span class="plan-icon"><i class="ti ti-infinity" aria-hidden="true"></i></span><span class="plan-name">FOCUS PASS 구독</span></div>
+            <p class="plan-desc">전 과목 무제한 수강<br>월별 구독제 / 1:1 카카오톡 Q&amp;A</p>
+            <div class="plan-rows">
+              <div class="plan-row plan-row-stat"><span>전 과목</span><span class="plan-amt">299,000<small>원 / 월</small></span></div>
+            </div>
+            <div class="plan-bottom">
+              <span class="badge badge-sky plan-tag">전 과목 ALL PASS</span>
+              <a href="/pass-myp/?subject=focus-pass" class="btn btn-secondary btn-block plan-cta">수강신청하기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="single-myp">
+        <div class="modal-box modal-box-lg">
+          <div class="ps-head"><span class="plan-icon"><i class="ti ti-books" aria-hidden="true"></i></span><h3>SINGLE PASS: 과목 선택 (MYP/IGCSE)</h3></div>
+          <p class="ps-note">과목 / 선생님을 고른 뒤 담기를 누르면 목록에 추가됩니다. 여러 과목을 한 번에 장바구니에 담을 수 있습니다.</p>
+          <div class="ps-grid ps-grid-3">
+            <div class="ps-controls">
+              <label for="myp-subject-select">과목</label>
+              <select id="myp-subject-select"></select>
+            </div>
+            <div class="ps-controls">
+              <label for="myp-teacher-select">선생님</label>
+              <select id="myp-teacher-select"></select>
+            </div>
+          </div>
+          <div class="ps-out" style="margin-top:14px;">
+            <div class="ps-name" id="myp-sel-name"></div>
+            <div class="ps-price"><span id="myp-sel-price"></span><span class="per"> / 6개월</span></div>
+            <button type="button" class="btn btn-secondary btn-block" id="myp-add-btn"><i class="ti ti-plus" aria-hidden="true"></i> 담기 목록에 추가</button>
+          </div>
+          <div class="ps-selected-list" id="myp-selected-list"></div>
+          <button class="btn btn-primary btn-block" type="button" id="myp-cart-btn" style="margin-top:14px;">장바구니 담기 (<span id="myp-cart-count">0</span>)</button>
+          <button class="btn btn-secondary btn-block" type="button" data-modal-close style="margin-top:10px;">닫기</button>
+        </div>
+      </div>
+
+      <!-- AP -->
+      <div class="plan-panel" id="pp-ap" role="tabpanel" aria-labelledby="pt-ap" hidden>
+        <div class="plans-grid plans-grid-narrow">
+          <div class="plan-card">
+            <div class="plan-head"><span class="plan-icon"><i class="ti ti-math-function" aria-hidden="true"></i></span><span class="plan-name">FULL PATTERN 특강</span></div>
+            <p class="plan-desc">AP Calculus AB/BC<br>83개 Pattern으로 완성하는 문제풀이</p>
+            <div class="plan-rows">
+              <ul class="ap-product-feats2" style="margin-top:0;">
+                <li><i class="ti ti-check" aria-hidden="true"></i> 83개 패턴 해설 강의</li>
+                <li><i class="ti ti-check" aria-hidden="true"></i> Question Bank</li>
+                <li><i class="ti ti-check" aria-hidden="true"></i> 모의고사 응시권</li>
+              </ul>
+            </div>
+            <div class="plan-bottom">
+              <div class="plan-row" style="margin-top:8px;"><span>가격</span><span class="plan-amt">1,500,000<small>원</small></span></div>
+              <a href="/course-detail/?course=ap-calculus" class="btn btn-primary btn-block plan-cta">수강신청하기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1:1 수업 -->
+      <div class="plan-panel" id="pp-tutoring" role="tabpanel" aria-labelledby="pt-tutoring" hidden>
+        <div class="plans-grid plans-grid-narrow">
+          <div class="plan-card">
+            <div class="plan-head"><span class="plan-icon"><i class="ti ti-pencil" aria-hidden="true"></i></span><span class="plan-name">1:1 수업/IA 첨삭</span></div>
+            <p class="plan-desc">IA 지도/학기 중 시험 대비/방학 Intensive Care<br>IB DP. MYP/IGCSE. AP 전 과정 지원</p>
+            <div class="plan-rows">
+              <div class="plan-row"><span>IA 무제한 첨삭 (IB)</span><span class="plan-amt">2,000,000<small>원</small></span></div>
+              <div class="plan-row"><span>과목별 Tutoring</span><span class="plan-amt plan-amt-sm">카카오톡 채널 문의</span></div>
+            </div>
+            <div class="plan-bottom">
+              <a href="/tutoring/" class="btn btn-primary btn-block plan-cta">상담 신청</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:24px;margin-top:32px;">
+        <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.7;">서울시남부교육청 등록 원격교습학원 제6125호<br>교육청 학원비 반환 규정에 따라 환불이 진행됩니다.</p>
+        <a href="#" data-external="true" class="qa-link" style="display:inline-block;margin-top:10px;">이용약관 보기 →</a>
+      </div>
+
+    </div>
+  </section>
+
+</main>

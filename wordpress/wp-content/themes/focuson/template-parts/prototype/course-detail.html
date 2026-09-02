@@ -1,0 +1,56 @@
+<main id="main">
+  <section>
+    <div class="container">
+      <div class="breadcrumb" id="breadcrumb"></div>
+
+      <div class="detail-grid">
+        <div>
+          <div class="detail-media">소개 영상 / Presto Player 영역</div>
+          <div class="detail-title">
+            <h1 id="course-title"></h1>
+            <div class="meta" id="course-meta"></div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="tab-intro" type="button">강의 소개</button>
+            <button class="tab-btn" data-tab="tab-curriculum" type="button">Curriculum</button>
+            <button class="tab-btn" data-tab="tab-faq" type="button">FAQ</button>
+          </div>
+
+          <div id="tab-intro" class="tab-panel active">
+            <h4 style="margin-bottom:8px;">강의 소개</h4>
+            <p id="intro-text" style="color:var(--color-text-secondary);margin-bottom:20px;"></p>
+            <h4 style="margin-bottom:8px;">추천 대상</h4>
+            <p id="target-text" style="color:var(--color-text-secondary);margin-bottom:20px;"></p>
+            <h4 style="margin-bottom:8px;">학습 목표</h4>
+            <p id="goal-text" style="color:var(--color-text-secondary);"></p>
+          </div>
+
+          <div id="tab-curriculum" class="tab-panel">
+            <div id="curriculum-list"></div>
+          </div>
+
+          <div id="tab-faq" class="tab-panel">
+            <div class="accordion-item open">
+              <button class="accordion-trigger" type="button" id="faq1-q"><span></span><i class="ti ti-chevron-down" aria-hidden="true"></i></button>
+              <div class="accordion-panel"><div class="accordion-panel-inner" id="faq1-a"></div></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" id="faq2-q"><span></span><i class="ti ti-chevron-down" aria-hidden="true"></i></button>
+              <div class="accordion-panel"><div class="accordion-panel-inner" id="faq2-a"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="purchase-card">
+          <div class="price" id="price-el"></div>
+          <span class="badge-sky badge" id="tag-badge" style="margin-top:10px;"></span>
+          <div class="actions">
+            <button class="btn btn-primary btn-block" type="button" onclick="buyNow()">결제하기</button>
+            <button class="btn btn-secondary btn-block" type="button" onclick="addCourseOnly()">장바구니 담기</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>

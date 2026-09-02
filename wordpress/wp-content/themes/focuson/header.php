@@ -15,19 +15,65 @@
 </div>
 <?php endif; ?>
 <?php
-$home = home_url( '/' );
-$program = home_url( '/#program' );
-$roadmap = home_url( '/#roadmap' );
-$faculty = home_url( '/#faculty' );
-$reviews = home_url( '/#reviews' );
-$contact = home_url( '/#demo-contact' );
-$login = is_user_logged_in() ? wp_logout_url( $home ) : home_url( '/login/' );
+$home     = home_url( '/' );
+$pass_ib  = home_url( '/pass-ib/' );
+$pass_myp = home_url( '/pass-myp/' );
+$pass_ap  = home_url( '/pass-ap/' );
+$one_point = home_url( '/one-point/' );
+$tutoring = home_url( '/tutoring/' );
+$ib_wiki  = home_url( '/ib-wiki/' );
+$our_story = home_url( '/our-story/' );
+$reviews  = home_url( '/reviews/' );
+$teachers = home_url( '/teachers/' );
+$pricing  = home_url( '/pricing/' );
+$cart     = home_url( '/cart/' );
+$signup   = home_url( '/signup/' );
+$my_page  = is_user_logged_in() ? focuson_dashboard_url() : home_url( '/my-page/' );
+$login    = is_user_logged_in() ? wp_logout_url( $home ) : home_url( '/login/' );
 $login_label = is_user_logged_in() ? '로그아웃' : '로그인';
 $classroom = focuson_dashboard_url();
-$ib_subjects = array( 'Math AA', 'Math AI', 'Physics', 'Chemistry', 'Biology', 'Economics', 'Business Management' );
-$myp_subjects = array( 'Math', 'Additional Mathematics', 'Physics', 'Chemistry', 'Biology' );
-$signature_subjects = array( 'Math AA', 'Physics', 'Chemistry', 'Biology' );
-$paper1b_subjects = array( 'Physics', 'Chemistry', 'Biology' );
+$ib_subjects = array(
+    'math-aa'              => 'Math AA',
+    'math-ai'              => 'Math AI',
+    'physics'              => 'Physics',
+    'chemistry'            => 'Chemistry',
+    'biology'              => 'Biology',
+    'economics'            => 'Economics',
+    'business-management'  => 'Business Management',
+);
+$myp_subjects = array(
+    'math'      => 'Math',
+    'add-math'  => 'Additional Mathematics',
+    'physics'   => 'Physics',
+    'chemistry' => 'Chemistry',
+    'biology'   => 'Biology',
+);
+$op_programs = array(
+    array(
+        'key'      => '1st-pass',
+        'name'     => 'IB Signature 특강',
+        'href'     => home_url( '/signature/' ),
+        'subjects' => array( 'math-aa' => 'Math AA', 'physics' => 'Physics', 'chemistry' => 'Chemistry', 'biology' => 'Biology' ),
+    ),
+    array(
+        'key'      => 'final',
+        'name'     => 'FINAL 특강',
+        'href'     => home_url( '/grand-final/' ),
+        'subjects' => array( 'math-aa' => 'Math AA', 'physics' => 'Physics', 'chemistry' => 'Chemistry', 'biology' => 'Biology' ),
+    ),
+    array(
+        'key'      => 'paper1b',
+        'name'     => '과학 PAPER 1B',
+        'href'     => home_url( '/paper1b/' ),
+        'subjects' => array( 'physics' => 'Physics', 'chemistry' => 'Chemistry', 'biology' => 'Biology' ),
+    ),
+    array(
+        'key'      => 'paper3',
+        'name'     => '수학 PAPER 3',
+        'href'     => home_url( '/paper3/' ),
+        'subjects' => array( 'math-aa' => 'Math AA' ),
+    ),
+);
 ?>
 <div class="utility-bar">
     <div class="container utility-bar-inner">
@@ -35,11 +81,11 @@ $paper1b_subjects = array( 'Physics', 'Chemistry', 'Biology' );
         <?php if ( is_user_logged_in() ) : ?>
             <a href="<?php echo esc_url( $classroom ); ?>">내 강의실</a>
         <?php else : ?>
-            <a href="<?php echo esc_url( $login ); ?>">회원가입</a>
-            <a href="<?php echo esc_url( $classroom ); ?>">My Page</a>
+            <a href="<?php echo esc_url( $signup ); ?>">회원가입</a>
+            <a href="<?php echo esc_url( $my_page ); ?>">My Page</a>
         <?php endif; ?>
-        <a href="<?php echo esc_url( $program ); ?>">수업료</a>
-        <a href="<?php echo esc_url( $classroom ); ?>">장바구니</a>
+        <a href="<?php echo esc_url( $pricing ); ?>">수업료</a>
+        <a href="<?php echo esc_url( $cart ); ?>">장바구니</a>
     </div>
 </div>
 <header class="site-header">
@@ -47,17 +93,17 @@ $paper1b_subjects = array( 'Physics', 'Chemistry', 'Biology' );
         <a href="<?php echo esc_url( $home ); ?>" class="logo">FOCUS ON</a>
         <nav class="main-nav" aria-label="주요 메뉴" id="main-nav">
             <ul>
-                <li><a class="nav-top-link" href="<?php echo esc_url( $program ); ?>">IB 인강</a></li>
-                <li><a class="nav-top-link" href="<?php echo esc_url( $roadmap ); ?>">IB 특강</a></li>
-                <li><a class="nav-top-link" href="<?php echo esc_url( $program ); ?>">AP 특강</a></li>
-                <li><a class="nav-top-link" href="<?php echo esc_url( $contact ); ?>">1:1 수업</a></li>
-                <li><a class="nav-top-link" href="https://ibwiki.org" target="_blank" rel="noopener">IB Wiki</a></li>
-                <li><a class="nav-top-link" href="<?php echo esc_url( $reviews ); ?>">Story</a></li>
+                <li><a class="nav-top-link" href="<?php echo esc_url( $pass_ib ); ?>">IB 인강</a></li>
+                <li><a class="nav-top-link" href="<?php echo esc_url( $one_point ); ?>">IB 특강</a></li>
+                <li><a class="nav-top-link" href="<?php echo esc_url( $pass_ap ); ?>">AP 특강</a></li>
+                <li><a class="nav-top-link" href="<?php echo esc_url( $tutoring ); ?>">1:1 수업</a></li>
+                <li><a class="nav-top-link" href="<?php echo esc_url( $ib_wiki ); ?>">IB Wiki</a></li>
+                <li><a class="nav-top-link" href="<?php echo esc_url( $our_story ); ?>">Story</a></li>
             </ul>
         </nav>
         <div class="header-actions">
             <a class="btn btn-secondary btn-sm" href="<?php echo esc_url( $login ); ?>"><?php echo esc_html( $login_label ); ?></a>
-            <a class="icon-btn" href="<?php echo esc_url( $classroom ); ?>" aria-label="내 강의실">
+            <a class="icon-btn" href="<?php echo esc_url( $cart ); ?>" aria-label="장바구니">
                 <i class="ti ti-shopping-cart" aria-hidden="true"></i>
                 <span class="cart-count" id="cart-count">0</span>
             </a>
@@ -69,49 +115,39 @@ $paper1b_subjects = array( 'Physics', 'Chemistry', 'Biology' );
     <div class="mega-menu-full" id="mega-menu-full">
         <div class="container mega-menu-full-inner">
             <div class="mega-col">
-                <a class="mega-col-title" href="<?php echo esc_url( $program ); ?>">IB 인강</a>
+                <a class="mega-col-title" href="<?php echo esc_url( $pass_ib ); ?>">IB 인강</a>
                 <div class="mega-col-group">
-                    <a class="mega-col-group-title" href="<?php echo esc_url( $program ); ?>">IB DP</a>
-                    <div class="mega-col-sub"><?php foreach ( $ib_subjects as $subject ) : ?><a href="<?php echo esc_url( $program ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
+                    <a class="mega-col-group-title" href="<?php echo esc_url( $pass_ib ); ?>">IB DP</a>
+                    <div class="mega-col-sub"><?php foreach ( $ib_subjects as $key => $subject ) : ?><a href="<?php echo esc_url( add_query_arg( 'subject', $key, $pass_ib ) ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
                 </div>
                 <div class="mega-col-group">
-                    <a class="mega-col-group-title" href="<?php echo esc_url( $program ); ?>">MYP/IGCSE</a>
-                    <div class="mega-col-sub"><?php foreach ( $myp_subjects as $subject ) : ?><a href="<?php echo esc_url( $program ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
-                </div>
-            </div>
-            <div class="mega-col">
-                <a class="mega-col-title" href="<?php echo esc_url( $roadmap ); ?>">IB 특강</a>
-                <div class="mega-col-group">
-                    <a class="mega-col-group-title" href="<?php echo esc_url( $roadmap ); ?>">IB Signature 특강</a>
-                    <div class="mega-col-sub"><?php foreach ( $signature_subjects as $subject ) : ?><a href="<?php echo esc_url( $roadmap ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
-                </div>
-                <div class="mega-col-group">
-                    <a class="mega-col-group-title" href="<?php echo esc_url( $roadmap ); ?>">FINAL 특강</a>
-                    <div class="mega-col-sub"><?php foreach ( $signature_subjects as $subject ) : ?><a href="<?php echo esc_url( $roadmap ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
-                </div>
-                <div class="mega-col-group">
-                    <a class="mega-col-group-title" href="<?php echo esc_url( $roadmap ); ?>">과학 PAPER 1B</a>
-                    <div class="mega-col-sub"><?php foreach ( $paper1b_subjects as $subject ) : ?><a href="<?php echo esc_url( $roadmap ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
-                </div>
-                <div class="mega-col-group">
-                    <a class="mega-col-group-title" href="<?php echo esc_url( $roadmap ); ?>">수학 PAPER 3</a>
-                    <div class="mega-col-sub"><a href="<?php echo esc_url( $roadmap ); ?>">Math AA</a></div>
+                    <a class="mega-col-group-title" href="<?php echo esc_url( $pass_myp ); ?>">MYP/IGCSE</a>
+                    <div class="mega-col-sub"><?php foreach ( $myp_subjects as $key => $subject ) : ?><a href="<?php echo esc_url( add_query_arg( 'subject', $key, $pass_myp ) ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
                 </div>
             </div>
             <div class="mega-col">
-                <a class="mega-col-title" href="<?php echo esc_url( $program ); ?>">AP 특강</a>
+                <a class="mega-col-title" href="<?php echo esc_url( $one_point ); ?>">IB 특강</a>
+                <?php foreach ( $op_programs as $program ) : ?>
+                <div class="mega-col-group">
+                    <a class="mega-col-group-title" href="<?php echo esc_url( $program['href'] ); ?>"><?php echo esc_html( $program['name'] ); ?></a>
+                    <div class="mega-col-sub"><?php foreach ( $program['subjects'] as $key => $subject ) : ?><a href="<?php echo esc_url( home_url( '/course-detail/?course=op-' . rawurlencode( $program['key'] ) . '-' . rawurlencode( $key ) ) ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
+                </div>
+                <?php endforeach; ?>
             </div>
             <div class="mega-col">
-                <a class="mega-col-title" href="<?php echo esc_url( $contact ); ?>">1:1 수업</a>
+                <a class="mega-col-title" href="<?php echo esc_url( $pass_ap ); ?>">AP 특강</a>
             </div>
             <div class="mega-col">
-                <a class="mega-col-title" href="https://ibwiki.org" target="_blank" rel="noopener">IB Wiki</a>
+                <a class="mega-col-title" href="<?php echo esc_url( $tutoring ); ?>">1:1 수업</a>
             </div>
             <div class="mega-col">
-                <a class="mega-col-title" href="<?php echo esc_url( $reviews ); ?>">Story</a>
-                <div class="mega-col-group"><a class="mega-col-group-title" href="<?php echo esc_url( $contact ); ?>">Our Story</a></div>
+                <a class="mega-col-title" href="<?php echo esc_url( $ib_wiki ); ?>">IB Wiki</a>
+            </div>
+            <div class="mega-col">
+                <a class="mega-col-title" href="<?php echo esc_url( $our_story ); ?>">Story</a>
+                <div class="mega-col-group"><a class="mega-col-group-title" href="<?php echo esc_url( $our_story ); ?>">Our Story</a></div>
                 <div class="mega-col-group"><a class="mega-col-group-title" href="<?php echo esc_url( $reviews ); ?>">수강생 후기</a></div>
-                <div class="mega-col-group"><a class="mega-col-group-title" href="<?php echo esc_url( $faculty ); ?>">Teachers</a></div>
+                <div class="mega-col-group"><a class="mega-col-group-title" href="<?php echo esc_url( $teachers ); ?>">Teachers</a></div>
             </div>
         </div>
     </div>
@@ -129,39 +165,38 @@ $paper1b_subjects = array( 'Physics', 'Chemistry', 'Biology' );
             <div class="mobile-group-title">IB 인강 <i class="ti ti-chevron-down mobile-chevron" aria-hidden="true"></i></div>
             <div class="mobile-sub">
                 <div class="mobile-subgroup">
-                    <a href="<?php echo esc_url( $program ); ?>">IB DP</a>
-                    <div class="mobile-subsub"><?php foreach ( $ib_subjects as $subject ) : ?><a href="<?php echo esc_url( $program ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
+                    <a href="<?php echo esc_url( $pass_ib ); ?>">IB DP</a>
+                    <div class="mobile-subsub"><?php foreach ( $ib_subjects as $key => $subject ) : ?><a href="<?php echo esc_url( add_query_arg( 'subject', $key, $pass_ib ) ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
                 </div>
                 <div class="mobile-subgroup">
-                    <a href="<?php echo esc_url( $program ); ?>">MYP/IGCSE</a>
-                    <div class="mobile-subsub"><?php foreach ( $myp_subjects as $subject ) : ?><a href="<?php echo esc_url( $program ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
+                    <a href="<?php echo esc_url( $pass_myp ); ?>">MYP/IGCSE</a>
+                    <div class="mobile-subsub"><?php foreach ( $myp_subjects as $key => $subject ) : ?><a href="<?php echo esc_url( add_query_arg( 'subject', $key, $pass_myp ) ); ?>"><?php echo esc_html( $subject ); ?></a><?php endforeach; ?></div>
                 </div>
             </div>
         </div>
         <div class="mobile-group">
             <div class="mobile-group-title">IB 특강 <i class="ti ti-chevron-down mobile-chevron" aria-hidden="true"></i></div>
             <div class="mobile-sub">
-                <div class="mobile-subgroup"><a href="<?php echo esc_url( $roadmap ); ?>">IB Signature 특강</a></div>
-                <div class="mobile-subgroup"><a href="<?php echo esc_url( $roadmap ); ?>">FINAL 특강</a></div>
-                <div class="mobile-subgroup"><a href="<?php echo esc_url( $roadmap ); ?>">과학 PAPER 1B</a></div>
-                <div class="mobile-subgroup"><a href="<?php echo esc_url( $roadmap ); ?>">수학 PAPER 3</a></div>
+                <?php foreach ( $op_programs as $program ) : ?>
+                <div class="mobile-subgroup"><a href="<?php echo esc_url( $program['href'] ); ?>"><?php echo esc_html( $program['name'] ); ?></a></div>
+                <?php endforeach; ?>
             </div>
         </div>
-        <div class="mobile-group"><a class="mobile-group-title" href="<?php echo esc_url( $program ); ?>" style="text-decoration:none;">AP 특강</a></div>
-        <div class="mobile-group"><a class="mobile-group-title" href="<?php echo esc_url( $contact ); ?>" style="text-decoration:none;">1:1 수업</a></div>
-        <div class="mobile-group"><a class="mobile-group-title" href="https://ibwiki.org" target="_blank" rel="noopener" style="text-decoration:none;">IB Wiki</a></div>
+        <div class="mobile-group"><a class="mobile-group-title" href="<?php echo esc_url( $pass_ap ); ?>" style="text-decoration:none;">AP 특강</a></div>
+        <div class="mobile-group"><a class="mobile-group-title" href="<?php echo esc_url( $tutoring ); ?>" style="text-decoration:none;">1:1 수업</a></div>
+        <div class="mobile-group"><a class="mobile-group-title" href="<?php echo esc_url( $ib_wiki ); ?>" style="text-decoration:none;">IB Wiki</a></div>
         <div class="mobile-group">
             <div class="mobile-group-title">Story <i class="ti ti-chevron-down mobile-chevron" aria-hidden="true"></i></div>
             <div class="mobile-sub">
-                <div class="mobile-subgroup"><a href="<?php echo esc_url( $contact ); ?>">Our Story</a></div>
+                <div class="mobile-subgroup"><a href="<?php echo esc_url( $our_story ); ?>">Our Story</a></div>
                 <div class="mobile-subgroup"><a href="<?php echo esc_url( $reviews ); ?>">수강생 후기</a></div>
-                <div class="mobile-subgroup"><a href="<?php echo esc_url( $faculty ); ?>">Teachers</a></div>
+                <div class="mobile-subgroup"><a href="<?php echo esc_url( $teachers ); ?>">Teachers</a></div>
             </div>
         </div>
         <div class="mobile-utility">
             <a href="<?php echo esc_url( $login ); ?>"><?php echo esc_html( $login_label ); ?></a>
-            <a href="<?php echo esc_url( $classroom ); ?>">My Page</a>
-            <a href="<?php echo esc_url( $program ); ?>">수업료</a>
+            <a href="<?php echo esc_url( $my_page ); ?>">My Page</a>
+            <a href="<?php echo esc_url( $pricing ); ?>">수업료</a>
         </div>
     </div>
 </div>

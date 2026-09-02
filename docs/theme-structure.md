@@ -15,12 +15,16 @@
 | `single-sfwd-lessons.php` | Lesson 진입점 |
 | `single-sfwd-topic.php` | Topic 진입점 |
 | `page.php` | 로그인 등 일반 페이지 |
+| `templates/prototype.php` | Toss 컨셉 서브페이지. slug로 `template-parts/prototype/{slug}.html`을 읽음 |
 | `header.php`, `footer.php` | 공통 내비게이션과 운영 정보 |
 
 ## 자산과 반응형
 
-- `assets/css/app.css`: 디자인 토큰, 컴포넌트, 900px/640px 반응형 규칙
-- `assets/js/app.js`: 모바일 메뉴와 프로그램 탭
+- `assets/css/tokens.css`, `base.css`, `components.css`: Toss 컨셉 원본 스타일
+- `assets/css/wp-pages.css`: LMS/콘텐츠 페이지 오버레이
+- `assets/css/prototype-extra.css`: 서브페이지 전용 스타일
+- `assets/js/app.js`: 모바일 메뉴, 메가메뉴, 홈 탭, 장바구니 배지
+- `assets/js/prototype-data.js`, `prototype-core.js`, `pages/{slug}.js`: 컨셉 서브페이지 데이터와 동작
 - 640px 이하에서 단일 열, 학습 목차는 가로 스크롤로 전환
 - `prefers-reduced-motion`을 존중하고 키보드용 본문 바로가기를 제공
 

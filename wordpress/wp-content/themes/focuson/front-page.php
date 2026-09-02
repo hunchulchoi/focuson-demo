@@ -17,15 +17,15 @@ $teachers = array(
 $faqs = array(
     array( 'FOCUS PASS는 모든 과목을 원하는 만큼 수강할 수 있나요?', '네. IB 수학(AA/AI), 과학(화학/물리/생물), 사회(경제/경영) 인강을 무제한으로 수강하실 수 있습니다.<br>Questionbank가 월 2회 과목별로 제공되며, 질의응답의 경우 1:1 카카오톡 Q&A로 선생님과 직접 소통할 수 있습니다.' ),
     array( '인강과 특강 프로그램의 차이는 무엇인가요?', 'Signature 특강의 경우, 수학/과학 HL 과정에 대해서 실전 개념 및 문제풀이를 확장하여 담은 과정입니다.<br>Signature 실전개념(현장강의 녹화본) + 체화 문제풀이(문제풀이 인강)이 한 세트로 구성되어 있습니다.' ),
-    array( '공부하다 질문이 있으면 어떻게 해결하나요?', '모든 FOCUS ON의 프로그램은 1:1 카카오톡 Q&A 채팅을 지원합니다.<br>게시판에 질문을 올리는 것이 아닌, 선생님에게 직접 연락할 수 있는 것이 장점입니다.<br>또한 FOCUS ON의 자료를 학습한 자체 AI인 IB WIKI를 구독하는 것도 방법입니다. 이에 대해서는 <a href="https://ibwiki.org" target="_blank" rel="noopener">ibwiki.org</a>를 참고해주세요.' ),
+    array( '공부하다 질문이 있으면 어떻게 해결하나요?', '모든 FOCUS ON의 프로그램은 1:1 카카오톡 Q&A 채팅을 지원합니다.<br>게시판에 질문을 올리는 것이 아닌, 선생님에게 직접 연락할 수 있는 것이 장점입니다.<br>또한 FOCUS ON의 자료를 학습한 자체 AI인 IB WIKI를 구독하는 것도 방법입니다. 이에 대해서는 <a href="' . esc_url( home_url( '/ib-wiki/' ) ) . '">IB Wiki</a>를 참고해주세요.' ),
     array( '수강 중간에 취소나 해지도 가능한가요?', '네, 자유롭게 취소와 해지가 가능합니다.<br>환불 규정은 교육청에 정한 조례를 따르고 있습니다.' ),
     array( '인강은 언제까지 들을 수 있나요?', 'FOCUS PASS는 구독 기간 동안 전 과목을 자유롭게 수강할 수 있고, SINGLE PASS는 과목별로 정해진 수강 기간 동안 반복 수강할 수 있습니다. 프로그램별 세부 수강 기간은 각 상품 페이지에서 확인하실 수 있습니다.' ),
     array( '체화는 무엇인가요?', '체화는 개념 수업에서 배운 내용을 실제 문제에 적용해보는 FOCUS ON의 특강전용 문제풀이 과정입니다. 수업을 듣고 끝나는 것이 아니라, 배운 개념과 패턴을 직접 문제에 적용하고 틀린 부분은 해설을 통해 다시 확인하는 과정입니다.' ),
     array( '1회독 프로그램은 언제든지 수강 가능한가요?', '네 가능합니다. 정해진 특강 기간이 아니더라도 언제든지 수강할 수 있습니다. 학생의 학교 진도와 일정에 맞춰 필요한 시점에 시작하고, 자신의 속도에 맞게 전범위를 학습할 수 있습니다.' ),
 );
-$program = home_url( '/#program' );
-$roadmap = home_url( '/#roadmap' );
-$contact = home_url( '/#demo-contact' );
+$program = home_url( '/pass-ib/' );
+$roadmap = home_url( '/one-point/' );
+$contact = home_url( '/tutoring/' );
 $allowed = array( 'br' => array(), 'a' => array( 'href' => array(), 'target' => array(), 'rel' => array() ) );
 ?>
 <main id="main">
@@ -81,7 +81,7 @@ $allowed = array( 'br' => array(), 'a' => array( 'href' => array(), 'target' => 
           <div class="fac-card"><img src="<?php echo esc_url( focuson_prototype_asset( 'assets/teachers/cards/' . rawurlencode( $teacher[0] . '.png' ) ) ); ?>" alt="<?php echo esc_attr( $teacher[0] . ': ' . $teacher[1] ); ?>" loading="lazy"></div>
         <?php endforeach; ?>
       </div>
-      <p class="fac-note"><a href="#faculty">강사진 전체 보기 →</a></p>
+      <p class="fac-note"><a href="<?php echo esc_url( home_url( '/teachers/' ) ); ?>">강사진 전체 보기 →</a></p>
     </div>
   </section>
 

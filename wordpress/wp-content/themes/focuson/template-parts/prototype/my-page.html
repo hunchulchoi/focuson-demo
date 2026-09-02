@@ -1,0 +1,175 @@
+<main id="main">
+  <section>
+    <div class="container" style="max-width:760px;">
+
+      <div class="mp-profile">
+        <h2>김도윤 님</h2>
+      </div>
+
+      <div class="mp-tabs" role="tablist" aria-label="마이페이지 메뉴">
+        <button type="button" class="mp-tab" role="tab" id="mp-tab-courses" aria-controls="mp-panel-courses" aria-selected="true">내 강의실</button>
+        <button type="button" class="mp-tab" role="tab" id="mp-tab-billing" aria-controls="mp-panel-billing" aria-selected="false">결제 및 쿠폰</button>
+        <button type="button" class="mp-tab" role="tab" id="mp-tab-account" aria-controls="mp-panel-account" aria-selected="false">계정 설정</button>
+      </div>
+
+      <!-- 내 강의실 -->
+      <div class="mp-panel" id="mp-panel-courses" role="tabpanel" aria-labelledby="mp-tab-courses">
+        <div class="mp-section">
+          <div class="mp-section-head">
+            <h3>수강중인 강의</h3>
+            <span style="font-size:12.5px;color:var(--color-text-muted);">총 <span id="mp-course-count">0</span>개</span>
+          </div>
+          <div id="mp-course-list"></div>
+        </div>
+      </div>
+
+      <!-- 결제 및 쿠폰 -->
+      <div class="mp-panel" id="mp-panel-billing" role="tabpanel" aria-labelledby="mp-tab-billing" hidden>
+        <!-- 구독 -->
+        <div class="mp-section">
+          <div class="mp-section-head">
+            <h3>구독 중인 상품</h3>
+            <a href="/pricing/">수업료 보기 &gt;</a>
+          </div>
+          <div class="mp-sub-card" id="mp-sub-card">
+            <div>
+              <div class="plan">FOCUS PASS <span class="badge-sky badge">IB DP</span></div>
+              <div class="meta" id="mp-sub-meta">
+                다음 결제일 <strong>2026년 9월 15일</strong>, 월 399,000원 자동결제<br>
+                결제수단 <strong id="mp-sub-card-label">신한카드 (1234)</strong>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-modal-open="modal-payment-method">결제수단 변경</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="mp-cancel-btn" data-modal-open="modal-cancel-sub">구독 해지</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 쿠폰함 -->
+        <div class="mp-section">
+          <div class="mp-section-head">
+            <h3>보유 쿠폰함</h3>
+            <span style="font-size:12.5px;color:var(--color-text-muted);">사용 가능 1장</span>
+          </div>
+          <div class="mp-coupon">
+            <div>
+              <div class="name">FOCUS PASS 웰컴 쿠폰 10% 할인</div>
+              <div class="exp">2026년 9월 30일까지 사용 가능</div>
+            </div>
+            <div class="amt">10%</div>
+          </div>
+          <div class="mp-coupon is-used">
+            <div>
+              <div class="name">여름방학 특강 3만원 할인</div>
+              <div class="exp">사용완료, 2026년 7월 20일</div>
+            </div>
+            <div class="amt">₩30,000</div>
+          </div>
+        </div>
+
+        <!-- 결제내역 -->
+        <div class="mp-section">
+          <div class="mp-section-head">
+            <h3>최근 결제내역</h3>
+          </div>
+          <table class="mp-pay-table" id="mp-pay-table">
+            <thead><tr><th>결제일</th><th>상품명</th><th>결제수단</th><th>상태</th><th style="text-align:right;">금액</th></tr></thead>
+            <tbody>
+              <tr><td>2026.08.15</td><td>FOCUS PASS (IB DP) 정기결제</td><td>신한카드 (1234)</td><td>결제완료</td><td class="amt" style="text-align:right;">399,000원</td></tr>
+              <tr><td>2026.08.02</td><td>과학 Paper 1B 특강</td><td>-</td><td><span class="badge-sky badge" style="font-size:11px;">관리자 지급</span></td><td class="amt" style="text-align:right;">무료</td></tr>
+              <tr><td>2026.07.15</td><td>FOCUS PASS (IB DP) 정기결제</td><td>신한카드 (1234)</td><td>결제완료</td><td class="amt" style="text-align:right;">399,000원</td></tr>
+              <tr><td>2026.07.02</td><td>과학 Paper 1B 특강</td><td>신한카드 (1234)</td><td>결제완료</td><td class="amt" style="text-align:right;">280,000원</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:11.5px;color:var(--color-text-muted);margin-top:10px;">&ldquo;관리자 지급&rdquo;은 학습지원센터에서 수동으로 열어드린 수강권입니다.<br>실제 결제는 발생하지 않습니다.</p>
+        </div>
+      </div>
+
+      <!-- 계정 설정 -->
+      <div class="mp-panel" id="mp-panel-account" role="tabpanel" aria-labelledby="mp-tab-account" hidden>
+        <div class="mp-section">
+          <div class="mp-section-head">
+            <h3>회원정보</h3>
+          </div>
+          <div class="mp-form">
+            <label class="mp-field">
+              <span>이메일</span>
+              <input type="email" value="kim***@gmail.com" disabled>
+            </label>
+            <label class="mp-field">
+              <span>휴대폰 번호</span>
+              <input type="tel" id="mp-phone" value="010-1234-5678">
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="mp-info-save" style="width:fit-content;">정보 저장</button>
+          </div>
+        </div>
+
+        <div class="mp-section">
+          <div class="mp-section-head">
+            <h3>비밀번호 변경</h3>
+          </div>
+          <div class="mp-form">
+            <label class="mp-field"><span>현재 비밀번호</span><input type="password" id="mp-pw-current" placeholder="현재 비밀번호"></label>
+            <label class="mp-field"><span>새 비밀번호</span><input type="password" id="mp-pw-new" placeholder="영문, 숫자 포함 8자 이상"></label>
+            <label class="mp-field"><span>새 비밀번호 확인</span><input type="password" id="mp-pw-confirm" placeholder="새 비밀번호 다시 입력"></label>
+            <button type="button" class="btn btn-primary btn-sm" id="mp-pw-save" style="width:fit-content;">비밀번호 변경</button>
+          </div>
+        </div>
+
+        <div class="mp-section">
+          <div class="mp-section-head">
+            <h3>계정</h3>
+          </div>
+          <div class="mp-account-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="mp-logout-btn">로그아웃</button>
+            <button type="button" class="mp-danger-link" data-modal-open="modal-delete-account">회원 탈퇴</button>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:11.5px;color:var(--color-text-muted);text-align:center;margin-top:8px;">프로토타입 화면입니다. 실제 로그인, 결제 데이터와 연동되지 않은 예시입니다.</p>
+    </div>
+  </section>
+
+  <!-- 결제수단 변경 모달 -->
+  <div class="modal-overlay" id="modal-payment-method">
+    <div class="modal-box">
+      <h3>결제수단 변경</h3>
+      <p>FOCUS PASS 정기결제에 사용할 카드를 선택해주세요.</p>
+      <div class="mp-pm-list" id="mp-pm-list">
+        <label class="mp-pm-item"><input type="radio" name="pm" value="신한카드 (1234)" checked><span>신한카드 (1234)</span><span class="mp-pm-badge">현재 사용중</span></label>
+        <label class="mp-pm-item"><input type="radio" name="pm" value="국민카드 (5678)"><span>국민카드 (5678)</span></label>
+      </div>
+      <button type="button" class="btn btn-secondary btn-block" style="margin-top:4px;" data-toast="실제 서비스에서는 카드 등록 화면으로 이동합니다.">+ 새 카드 등록</button>
+      <div class="modal-actions" style="margin-top:18px;">
+        <button type="button" class="btn btn-secondary btn-block" data-modal-close>취소</button>
+        <button type="button" class="btn btn-primary btn-block" id="mp-pm-save">변경하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 구독 해지 모달 -->
+  <div class="modal-overlay" id="modal-cancel-sub">
+    <div class="modal-box">
+      <h3>FOCUS PASS 해지</h3>
+      <p>해지하시더라도 이번 결제 기간이 끝나는 <strong>2026년 9월 15일</strong>까지는 계속 이용하실 수 있습니다.<br>이후에는 자동결제가 되지 않으며, 이용 기간이 끝나기 전까지는 언제든 재등록하실 수 있습니다.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-block" data-modal-close>돌아가기</button>
+        <button type="button" class="btn btn-primary btn-block" id="mp-cancel-confirm">해지하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 회원 탈퇴 모달 -->
+  <div class="modal-overlay" id="modal-delete-account">
+    <div class="modal-box">
+      <h3>회원 탈퇴</h3>
+      <p>탈퇴하시면 수강 중인 강의, 쿠폰, 결제내역을 포함한 모든 정보가 삭제되며 복구할 수 없습니다.<br>진행 중인 구독이 있다면 먼저 해지해주세요.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-block" data-modal-close>돌아가기</button>
+        <button type="button" class="btn btn-primary btn-block" id="mp-delete-confirm" style="background:#E5484D;">탈퇴하기</button>
+      </div>
+    </div>
+  </div>
+</main>

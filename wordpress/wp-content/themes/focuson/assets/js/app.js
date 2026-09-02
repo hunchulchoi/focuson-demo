@@ -1,4 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const cart = JSON.parse(localStorage.getItem('focus-cart')) || [];
+    document.querySelectorAll('#cart-count').forEach((el) => { el.textContent = String(cart.length); });
+  } catch (e) { /* ignore malformed cart */ }
+
   const mobileNav = document.getElementById('mobile-nav');
   const openBtn = document.getElementById('mobile-menu-open');
   const closeBtn = document.getElementById('mobile-menu-close');
