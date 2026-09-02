@@ -100,6 +100,9 @@ function focuson_assets(): void {
         wp_enqueue_style( 'focuson-caveat', 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap', array(), null );
     }
     wp_enqueue_style( 'focuson-proto-extra', get_theme_file_uri( 'assets/css/prototype-extra.css' ), array( 'focuson-pages' ), $version );
+    if ( 'ib-wiki' === $slug ) {
+        wp_enqueue_style( 'focuson-ib-wiki', get_theme_file_uri( 'assets/css/ib-wiki.css' ), array( 'focuson-proto-extra' ), $version );
+    }
     wp_enqueue_script( 'focuson-proto-data', get_theme_file_uri( 'assets/js/prototype-data.js' ), array(), $version, true );
     wp_enqueue_script( 'focuson-proto-core', get_theme_file_uri( 'assets/js/prototype-core.js' ), array( 'focuson-proto-data' ), $version, true );
     $page_js = get_theme_file_path( 'assets/js/pages/' . $slug . '.js' );

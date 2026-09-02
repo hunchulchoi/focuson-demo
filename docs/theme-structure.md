@@ -23,6 +23,7 @@
 - `assets/css/tokens.css`, `base.css`, `components.css`: Toss 컨셉 원본 스타일
 - `assets/css/wp-pages.css`: LMS/콘텐츠 페이지 오버레이
 - `assets/css/prototype-extra.css`: 서브페이지 전용 스타일
+- `assets/css/ib-wiki.css`: IB Wiki 랜딩 전용 다크 히어로 스타일
 - `assets/js/app.js`: 모바일 메뉴, 메가메뉴, 홈 탭, 장바구니 배지
 - `assets/js/prototype-data.js`, `prototype-core.js`, `pages/{slug}.js`: 컨셉 서브페이지 데이터와 동작
 - 640px 이하에서 단일 열, 학습 목차는 가로 스크롤로 전환
