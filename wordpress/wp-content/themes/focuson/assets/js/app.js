@@ -40,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let vx = 0;
     let vy = 0;
     const FAST_DOWN = 0.32;
+    const TOP_MENU_PAD = 12;
 
     const openMega = () => {
       clearTimeout(megaCloseTimer);
@@ -56,6 +57,14 @@ document.addEventListener('DOMContentLoaded', () => {
       megaCloseTimer = window.setTimeout(closeMega, delay);
     };
     const isFastDown = () => vy > FAST_DOWN && vy > Math.abs(vx) * 1.15;
+    const topMenuBottom = () => {
+      let bottom = megaMenuFull.getBoundingClientRect().top;
+      megaMenuFull.querySelectorAll('.mega-col-title').forEach((title) => {
+        bottom = Math.max(bottom, title.getBoundingClientRect().bottom);
+      });
+      return bottom + TOP_MENU_PAD;
+    };
+    const inTopMenuZone = (y) => megaMenuFull.classList.contains('open') && y <= topMenuBottom();
 
     document.addEventListener('mousemove', (event) => {
       const dt = Math.max(8, event.timeStamp - lastT);
@@ -64,8 +73,13 @@ document.addEventListener('DOMContentLoaded', () => {
       lastX = event.clientX;
       lastY = event.clientY;
       lastT = event.timeStamp;
-      if (!megaMenuFull.classList.contains('open') || megaLocked) return;
-      if (mainNav.contains(event.target)) return;
+      if (!megaMenuFull.classList.contains('open')) return;
+      if (mainNav.contains(event.target) || inTopMenuZone(event.clientY)) {
+        if (inTopMenuZone(event.clientY) && !isFastDown()) megaLocked = true;
+        openMega();
+        return;
+      }
+      if (megaLocked) return;
       if (!isFastDown()) return;
       megaMenuFull.classList.add('is-passing');
       scheduleMegaClose(40);
@@ -75,8 +89,16 @@ document.addEventListener('DOMContentLoaded', () => {
       megaLocked = false;
       openMega();
     });
-    mainNav.addEventListener('mouseleave', () => scheduleMegaClose(160));
+    mainNav.addEventListener('mouseleave', (event) => {
+      if (event.relatedTarget && megaMenuFull.contains(event.relatedTarget)) return;
+      scheduleMegaClose(160);
+    });
     megaMenuFull.addEventListener('mouseenter', () => {
+      if (inTopMenuZone(lastY)) {
+        if (!isFastDown()) megaLocked = true;
+        openMega();
+        return;
+      }
       if (!megaLocked && isFastDown()) {
         megaMenuFull.classList.add('is-passing');
         scheduleMegaClose(40);

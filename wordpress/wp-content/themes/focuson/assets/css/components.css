@@ -104,10 +104,8 @@
   display: none;
   pointer-events: none;
 }
-.mega-menu-full.open { display: block; }
-.mega-menu-full.open .mega-col { pointer-events: auto; }
-.mega-menu-full.is-passing,
-.mega-menu-full.is-passing .mega-col { pointer-events: none; }
+.mega-menu-full.open { display: block; pointer-events: auto; }
+.mega-menu-full.is-passing { pointer-events: none; }
 .mega-menu-full-inner {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
