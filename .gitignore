@@ -1,0 +1,8 @@
+.env
+.DS_Store
+*.log
+auth.json
+test-results/
+playwright-report/
+.playwright-cli/
+

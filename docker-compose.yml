@@ -1,0 +1,91 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: ${WORDPRESS_DB_NAME:-focuson}
+      MARIADB_USER: ${WORDPRESS_DB_USER:-focuson}
+      MARIADB_PASSWORD: ${WORDPRESS_DB_PASSWORD:-focuson_local_only}
+      MARIADB_ROOT_PASSWORD: ${WORDPRESS_DB_ROOT_PASSWORD:-focuson_root_local_only}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:6.8.2-php8.3-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WORDPRESS_PORT:-8088}:80"
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: traefik_default
+      traefik.http.routers.focuson-demo.rule: Host(`${FOCUSON_HOST:-focuson-demo.devfor.link}`)
+      traefik.http.routers.focuson-demo.entrypoints: web,websecure
+      traefik.http.routers.focuson-demo.tls: "true"
+      traefik.http.routers.focuson-demo.service: focuson-demo
+      traefik.http.services.focuson-demo.loadbalancer.server.port: "80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-focuson}
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-focuson}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:-focuson_local_only}
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_ENVIRONMENT_TYPE', 'local' );
+        define( 'FOCUSON_ENABLE_DEMO', true );
+        if ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && strpos( $$_SERVER['HTTP_X_FORWARDED_PROTO'], 'https' ) !== false ) {
+          $$_SERVER['HTTPS'] = 'on';
+        }
+        define( 'WP_DEBUG_LOG', true );
+        define( 'WP_DEBUG_DISPLAY', false );
+    volumes:
+      - wp_core:/var/www/html
+      - ./wordpress/wp-content/plugins/focuson-lms-bridge:/var/www/html/wp-content/plugins/focuson-lms-bridge
+      - ./wordpress/wp-content/themes/focuson:/var/www/html/wp-content/themes/focuson
+    networks:
+      - default
+      - traefik_proxy
+
+  setup:
+    image: wordpress:cli-php8.3
+    depends_on:
+      - wordpress
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-focuson}
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-focuson}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:-focuson_local_only}
+      FOCUSON_ENABLE_DEMO: "1"
+    volumes:
+      - wp_core:/var/www/html
+      - ./wordpress/wp-content/plugins/focuson-lms-bridge:/var/www/html/wp-content/plugins/focuson-lms-bridge
+      - ./wordpress/wp-content/themes/focuson:/var/www/html/wp-content/themes/focuson
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until wp core is-installed --path=/var/www/html 2>/dev/null; do
+          if wp core install --path=/var/www/html --url=http://localhost:${WORDPRESS_PORT:-8088} --title='FOCUS ON LMS DEMO' --admin_user=admin --admin_password=focuson-demo --admin_email=admin@example.test --skip-email; then break; fi
+          sleep 3
+        done
+        wp plugin activate focuson-lms-bridge --path=/var/www/html
+        wp theme activate focuson --path=/var/www/html
+        wp rewrite structure '/%postname%/' --path=/var/www/html
+        wp option update show_on_front page --path=/var/www/html
+        wp option update home https://${FOCUSON_HOST:-focuson-demo.devfor.link} --path=/var/www/html
+        wp option update siteurl https://${FOCUSON_HOST:-focuson-demo.devfor.link} --path=/var/www/html
+        wp focuson seed --path=/var/www/html
+
+volumes:
+  db_data:
+  wp_core:
+
+networks:
+  traefik_proxy:
+    external: true
+    name: traefik_default

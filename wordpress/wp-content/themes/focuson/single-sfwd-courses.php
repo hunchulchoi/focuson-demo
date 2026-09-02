@@ -1,0 +1,8 @@
+<?php get_header(); the_post(); $course_id = get_the_ID(); $steps = focuson_steps( $course_id ); $progress = focuson_progress( $course_id ); ?>
+<main id="main" class="course-page">
+    <section class="course-hero"><div class="container"><a class="back-link" href="<?php echo esc_url( focuson_dashboard_url() ); ?>">← 내 강의실</a><span class="eyebrow">FOCUS PASS <?php focuson_demo_badge( 'SAMPLE COURSE' ); ?></span><h1><?php the_title(); ?></h1><p><?php echo esc_html( get_the_excerpt() ); ?></p><?php if ( focuson_is_demo() ) : ?><p class="demo-inline-note">이 강좌와 커리큘럼은 LearnDash 연동 검수용 샘플입니다.</p><?php endif; ?><?php if ( is_user_logged_in() ) : ?><div class="hero-progress"><div><strong><?php echo esc_html( $progress['percentage'] ); ?>%</strong><span><?php echo esc_html( $progress['completed'] . ' / ' . $progress['total'] . ' 완료' ); ?></span></div><div class="progress-track"><span style="width:<?php echo esc_attr( $progress['percentage'] ); ?>%"></span></div></div><?php endif; ?></div></section>
+    <section class="section"><div class="container curriculum-layout"><div><span class="eyebrow">CURRICULUM</span><h2>강의 커리큘럼</h2><p>순서대로 학습하며 완료한 진도는 자동으로 저장됩니다.</p></div><ol class="curriculum-list">
+        <?php foreach ( $steps as $index => $step ) : ?><li class="<?php echo esc_attr( $step->post_type ); ?>"><span class="step-index"><?php echo esc_html( str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span><a href="<?php echo esc_url( get_permalink( $step ) ); ?>"><small><?php echo 'sfwd-lessons' === $step->post_type ? 'LESSON' : 'TOPIC'; ?></small><strong><?php echo esc_html( get_the_title( $step ) ); ?></strong></a><span>→</span></li><?php endforeach; ?>
+    </ol></div></section>
+</main>
+<?php get_footer(); ?>
