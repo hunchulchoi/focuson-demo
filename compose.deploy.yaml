@@ -88,6 +88,10 @@ services:
       WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD}
       FOCUSON_ENABLE_DEMO: "1"
       FOCUSON_HOST: ${FOCUSON_HOST:-focuson-demo.devfor.link}
+      # wp-config.php는 WORDPRESS_CONFIG_EXTRA를 getenv_docker()로 eval하므로
+      # wp-cli 컨테이너에도 동일하게 주입해야 FOCUSON_ENABLE_DEMO 상수가 정의된다.
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'FOCUSON_ENABLE_DEMO', true );
     volumes:
       - wp_core:/var/www/html
     entrypoint: ["/bin/sh", "-c"]

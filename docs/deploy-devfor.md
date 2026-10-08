@@ -32,6 +32,10 @@ Portainer Git 스택으로 배포하는 설정. 로컬 개발용 `docker-compose
 - `compose.deploy.yaml` — db + wordpress + setup 3개 서비스. 포트 노출 없음
   (Traefik이 Host 규칙으로 라우팅). `image:` 이름을 지정하지 않는다 —
   `docker compose pull`이 레지스트리 조회에 실패해 스택 업데이트가 중단되기 때문.
+- `setup` 서비스에도 `WORDPRESS_CONFIG_EXTRA`를 주입한다 — 생성된
+  `wp-config.php`는 이 env를 `getenv_docker()`로 런타임 eval하므로,
+  wp-cli 컨테이너에서 `FOCUSON_ENABLE_DEMO` 상수가 필요하면 env가 있어야 한다
+  (없으면 `wp focuson seed`가 "FOCUSON_ENABLE_DEMO is not enabled"로 실패).
 - Traefik 라우터 `focuson-demo` → `Host(focuson-demo.devfor.link)`,
   web+websecure, Let's Encrypt (`letsencrypt` resolver)
 - 미들웨어: `sablier-focuson-demo@file` (공유
