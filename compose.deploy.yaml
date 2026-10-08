@@ -1,0 +1,116 @@
+name: focuson-demo
+
+# devfor.link 배포용 (Portainer Git 스택) — focuson-demo.devfor.link
+# 로컬 개발은 docker-compose.yml + .env 사용. 이 파일은 바인드 마운트 없이
+# Dockerfile로 테마/플러그인을 베이크하고, Portainer 스택 Env로 변수를 주입한다.
+#
+# Portainer Environment variables (필수):
+#   WORDPRESS_DB_PASSWORD        — 스택 전용 MariaDB 유저 비밀번호
+#   WORDPRESS_DB_ROOT_PASSWORD   — 스택 전용 MariaDB root 비밀번호
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: "no"
+    environment:
+      MARIADB_DATABASE: ${WORDPRESS_DB_NAME:-focuson}
+      MARIADB_USER: ${WORDPRESS_DB_USER:-focuson}
+      MARIADB_PASSWORD: ${WORDPRESS_DB_PASSWORD:?WORDPRESS_DB_PASSWORD required}
+      MARIADB_ROOT_PASSWORD: ${WORDPRESS_DB_ROOT_PASSWORD:?WORDPRESS_DB_ROOT_PASSWORD required}
+    volumes:
+      - db_data:/var/lib/mysql
+    labels:
+      sablier.enable: "true"
+      sablier.group: focuson-demo
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    labels:
+      sablier.enable: "true"
+      sablier.group: focuson-demo
+      traefik.enable: "true"
+      traefik.docker.allownonrunning: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-traefik_default}
+      traefik.http.routers.focuson-demo.rule: Host(`${FOCUSON_HOST:-focuson-demo.devfor.link}`)
+      traefik.http.routers.focuson-demo.entrypoints: web,websecure
+      traefik.http.routers.focuson-demo.tls: "true"
+      traefik.http.routers.focuson-demo.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      traefik.http.routers.focuson-demo.service: focuson-demo
+      traefik.http.routers.focuson-demo.middlewares: sablier-focuson-demo@file
+      traefik.http.services.focuson-demo.loadbalancer.server.port: "80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-focuson}
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-focuson}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD}
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_ENVIRONMENT_TYPE', 'local' );
+        define( 'FOCUSON_ENABLE_DEMO', true );
+        if ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && strpos( $$_SERVER['HTTP_X_FORWARDED_PROTO'], 'https' ) !== false ) {
+          $$_SERVER['HTTPS'] = 'on';
+        }
+        define( 'WP_DEBUG_LOG', true );
+        define( 'WP_DEBUG_DISPLAY', false );
+    volumes:
+      - wp_core:/var/www/html
+    networks:
+      - default
+      - traefik
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -s http://localhost/ || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+
+  setup:
+    image: wordpress:cli-php8.3
+    restart: "no"
+    depends_on:
+      - wordpress
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-focuson}
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-focuson}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD}
+      FOCUSON_ENABLE_DEMO: "1"
+      FOCUSON_HOST: ${FOCUSON_HOST:-focuson-demo.devfor.link}
+    volumes:
+      - wp_core:/var/www/html
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until [ -d wp-content/plugins/focuson-lms-bridge ] && [ -d wp-content/themes/focuson ]; do sleep 1; done
+        until wp core is-installed --path=/var/www/html 2>/dev/null; do
+          if wp core install --path=/var/www/html --url=https://${FOCUSON_HOST:-focuson-demo.devfor.link} --title='FOCUS ON LMS DEMO' --admin_user=admin --admin_password=focuson-demo --admin_email=admin@example.test --skip-email; then break; fi
+          sleep 3
+        done
+        wp plugin activate focuson-lms-bridge --path=/var/www/html
+        wp theme activate focuson --path=/var/www/html
+        wp rewrite structure '/%postname%/' --path=/var/www/html
+        wp option update show_on_front page --path=/var/www/html
+        wp option update home https://${FOCUSON_HOST:-focuson-demo.devfor.link} --path=/var/www/html
+        wp option update siteurl https://${FOCUSON_HOST:-focuson-demo.devfor.link} --path=/var/www/html
+        wp focuson seed --path=/var/www/html
+
+volumes:
+  db_data:
+  wp_core:
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik_default}

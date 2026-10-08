@@ -8,6 +8,9 @@ services:
       MARIADB_ROOT_PASSWORD: ${WORDPRESS_DB_ROOT_PASSWORD:-focuson_root_local_only}
     volumes:
       - db_data:/var/lib/mysql
+    labels:
+      sablier.enable: "true"
+      sablier.group: focuson-demo
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s
@@ -22,12 +25,16 @@ services:
     ports:
       - "${WORDPRESS_PORT:-8088}:80"
     labels:
+      sablier.enable: "true"
+      sablier.group: focuson-demo
       traefik.enable: "true"
+      traefik.docker.allownonrunning: "true"
       traefik.docker.network: traefik_default
       traefik.http.routers.focuson-demo.rule: Host(`${FOCUSON_HOST:-focuson-demo.devfor.link}`)
       traefik.http.routers.focuson-demo.entrypoints: web,websecure
       traefik.http.routers.focuson-demo.tls: "true"
       traefik.http.routers.focuson-demo.service: focuson-demo
+      traefik.http.routers.focuson-demo.middlewares: sablier-focuson-demo@file
       traefik.http.services.focuson-demo.loadbalancer.server.port: "80"
     environment:
       WORDPRESS_DB_HOST: db:3306
