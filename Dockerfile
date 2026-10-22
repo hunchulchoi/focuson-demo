@@ -1,4 +1,4 @@
-FROM wordpress:6.8.2-php8.3-apache
+FROM wordpress:6.8.2-php8.4-apache
 
 COPY wordpress/wp-content/plugins/focuson-lms-bridge /usr/src/wordpress/wp-content/plugins/focuson-lms-bridge
 COPY wordpress/wp-content/themes/focuson /usr/src/wordpress/wp-content/themes/focuson

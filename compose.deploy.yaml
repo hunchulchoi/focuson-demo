@@ -76,7 +76,7 @@ services:
       start_period: 15s
 
   setup:
-    image: wordpress:cli-php8.3
+    image: wordpress:cli-php8.4
     restart: "no"
     depends_on:
       - wordpress

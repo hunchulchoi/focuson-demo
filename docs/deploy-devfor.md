@@ -17,7 +17,7 @@ Portainer Git 스택으로 배포하는 설정. 로컬 개발용 `docker-compose
                         ▼
                   [Sablier] — idle 1h 후 stop / 요청 시 wakeup (wakeup-ko)
                         ▼
-                  [focuson-demo-wordpress-1 (wordpress:6.8.2-php8.3-apache 베이스)]
+                  [focuson-demo-wordpress-1 (wordpress:6.8.2-php8.4-apache 베이스)]
                         │ 스택 전용 MariaDB 11.4 (db 서비스, db_data 볼륨)
 ```
 

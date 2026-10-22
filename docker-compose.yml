@@ -18,7 +18,7 @@ services:
       retries: 20
 
   wordpress:
-    image: wordpress:6.8.2-php8.3-apache
+    image: wordpress:6.8.2-php8.4-apache
     depends_on:
       db:
         condition: service_healthy
@@ -59,7 +59,7 @@ services:
       - traefik_proxy
 
   setup:
-    image: wordpress:cli-php8.3
+    image: wordpress:cli-php8.4
     depends_on:
       - wordpress
     user: "33:33"
